@@ -12,15 +12,16 @@ class AppPrefs {
     return AppPrefs(prefs);
   }
 
-  Future<void> setToken(String value) async =>
-      await _sharedPreferences.setString(dotenv.env["ACCESS_TOKEN"]!, value);
+  Future<void> setToken(String value) async => await _sharedPreferences
+      .setString(dotenv.env["ACCESS_TOKEN"] ?? "", value);
 
-  Future<void> removeToken() async => await _sharedPreferences.remove("token");
+  Future<void> removeToken() async =>
+      await _sharedPreferences.remove(dotenv.env["ACCESS_TOKEN"] ?? "");
 
-  String getToken() =>
-      _sharedPreferences.getString(dotenv.env["ACCESS_TOKEN"]!)!;
+  String? getToken() =>
+      _sharedPreferences.getString(dotenv.env["ACCESS_TOKEN"] ?? "");
 
-  bool hasToken() => true;
+  bool hasToken() => getToken() != null ? true : false;
 }
 
 final appPrefsProvider = FutureProvider<AppPrefs>((ref) async {

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sadaqa_app/core/config/app_prefs.dart';
+import 'package:sadaqa_app/features/auth/presentation/screens/login_screen.dart';
 
 final routerConfigProvider = Provider<GoRouter>((ref) {
   return GoRouter(
@@ -17,6 +18,12 @@ final routerConfigProvider = Provider<GoRouter>((ref) {
     },
     debugLogDiagnostics: true,
     initialLocation: "/home",
-    routes: [],
+    routes: [
+      GoRoute(
+        name: "login",
+        path: "/login",
+        builder: (context, state) => LoginScreen(key: state.pageKey),
+      ),
+    ],
   );
 });
