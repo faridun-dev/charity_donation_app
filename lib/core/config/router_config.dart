@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sadaqa_app/core/config/app_prefs.dart';
@@ -21,11 +20,7 @@ final routerConfigProvider = Provider<GoRouter>((ref) {
     debugLogDiagnostics: true,
     initialLocation: "/home",
     routes: [
-      GoRoute(
-        name: "home",
-        path: "/",
-        builder: (context, state) => HomeScreen(),
-      ),
+      GoRoute(name: "home", path: "/", builder: (context, state) => HomeScreen()),
       GoRoute(
         name: "login",
         path: "/login",
