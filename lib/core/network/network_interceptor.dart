@@ -14,7 +14,9 @@ final class NetworkServiceInterceptor extends Interceptor {
     final token = _appPrefs.getToken();
 
     options.headers["Content-Type"] = "application/json";
-    options.headers["Authorization"] = "Bearer $token";
+    if (token != null && token.isNotEmpty) {
+      options.headers["Authorization"] = "Bearer $token";
+    }
 
     _logger.requestLog(options);
     super.onRequest(options, handler);

@@ -29,6 +29,13 @@ class _AuthTextfieldState extends State<AuthTextfield> {
     );
 
     return TextFormField(
+      validator: (value) {
+        if (value == null || value.isEmpty) {
+          return "Заполните поле";
+        }
+
+        return null;
+      },
       controller: widget.controller,
       decoration: InputDecoration(
         hintText: widget.label,
@@ -62,8 +69,18 @@ class _AuthTextfieldState extends State<AuthTextfield> {
           borderRadius: BorderRadius.circular(15.0),
           borderSide: BorderSide(color: Color(0xFF007FFF)),
         ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(15.0),
+          borderSide: BorderSide(color: Color(0xFFED1B24)),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(15.0),
+          borderSide: BorderSide(color: Color(0xFF007FFF)),
+        ),
       ),
-      obscureText: !_passwordVisibility,
+      obscureText:
+          widget.textfieldType == TextfieldType.password &&
+          !_passwordVisibility,
       keyboardType: widget.textfieldType == TextfieldType.email
           ? TextInputType.emailAddress
           : TextInputType.text,
