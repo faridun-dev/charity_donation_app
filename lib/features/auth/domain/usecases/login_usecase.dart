@@ -6,10 +6,7 @@ import 'package:sadaqa_app/features/auth/data/repository/login_repository_impl.d
 import 'package:sadaqa_app/features/auth/domain/repository/login_repository.dart';
 
 abstract class LoginUseCase {
-  Future<Either<Failure, LoginResponseModel>> call(
-    String email,
-    String password,
-  );
+  Future<Either<Failure, LoginResponseModel>> call(String email, String password);
 }
 
 class LoginUseCaseImpl implements LoginUseCase {
@@ -18,10 +15,7 @@ class LoginUseCaseImpl implements LoginUseCase {
   LoginUseCaseImpl(this._repository);
 
   @override
-  Future<Either<Failure, LoginResponseModel>> call(
-    String email,
-    String password,
-  ) {
+  Future<Either<Failure, LoginResponseModel>> call(String email, String password) {
     return _repository.login(email, password);
   }
 }

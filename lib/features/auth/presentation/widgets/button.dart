@@ -4,11 +4,7 @@ class PrimaryButton extends StatefulWidget {
   final void Function()? onPressed;
   final String buttonLabel;
 
-  const PrimaryButton({
-    super.key,
-    required this.onPressed,
-    required this.buttonLabel,
-  });
+  const PrimaryButton({super.key, required this.onPressed, required this.buttonLabel});
 
   @override
   State<PrimaryButton> createState() => _PrimaryButtonState();
@@ -27,11 +23,7 @@ class _PrimaryButtonState extends State<PrimaryButton> {
       onPressed: widget.onPressed,
       child: Text(
         widget.buttonLabel,
-        style: TextStyle(
-          color: Colors.white,
-          fontSize: 16,
-          fontWeight: FontWeight.w500,
-        ),
+        style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w500),
       ),
     );
   }

@@ -50,11 +50,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               children: [
                 Text(
                   "Войти",
-                  style: TextStyle(
-                    color: Color(0xFF007FFF),
-                    fontSize: 32,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: TextStyle(color: Color(0xFF007FFF), fontSize: 32, fontWeight: FontWeight.w600),
                 ),
                 SizedBox(height: 5),
                 SizedBox(
@@ -66,33 +62,19 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   ),
                 ),
                 SizedBox(height: 30),
-                AuthTextfield(
-                  controller: emailCtrl,
-                  label: "Адрес эл.почты",
-                  textfieldType: TextfieldType.email,
-                ),
+                AuthTextfield(controller: emailCtrl, label: "Адрес эл.почты", textfieldType: TextfieldType.email),
                 SizedBox(height: 10),
-                AuthTextfield(
-                  controller: passwordCtrl,
-                  label: "Пароль",
-                  textfieldType: TextfieldType.password,
-                ),
+                AuthTextfield(controller: passwordCtrl, label: "Пароль", textfieldType: TextfieldType.password),
                 SizedBox(height: 5),
-                Align(
-                  alignment: AlignmentGeometry.bottomRight,
-                  child: Text("Забыли пароль?"),
-                ),
+                Align(alignment: AlignmentGeometry.bottomRight, child: Text("Забыли пароль?")),
                 SizedBox(height: 30),
                 loginState.maybeWhen(
-                  loading: () =>
-                      CircularProgressIndicator(color: Color(0xFF007FFF)),
+                  loading: () => CircularProgressIndicator(color: Color(0xFF007FFF)),
                   orElse: () => PrimaryButton(
                     buttonLabel: "Вход",
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
-                        ref
-                            .read(loginNotifierProvider.notifier)
-                            .login(emailCtrl.text, emailCtrl.text);
+                        ref.read(loginNotifierProvider.notifier).login(emailCtrl.text, emailCtrl.text);
                       }
                     },
                   ),

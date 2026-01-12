@@ -11,10 +11,7 @@ class LoginRepositoryImpl implements LoginRepository {
   LoginRepositoryImpl(this._remoteDataSource);
 
   @override
-  Future<Either<Failure, LoginResponseModel>> login(
-    String email,
-    String password,
-  ) async {
+  Future<Either<Failure, LoginResponseModel>> login(String email, String password) async {
     return await _remoteDataSource.loginUser(email, password);
   }
 }

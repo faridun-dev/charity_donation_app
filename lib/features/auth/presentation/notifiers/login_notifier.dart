@@ -23,7 +23,4 @@ class LoginNotifier extends AsyncNotifier<LoginResponseModel?> {
   }
 }
 
-final loginNotifierProvider =
-    AsyncNotifierProvider<LoginNotifier, LoginResponseModel?>(
-      () => LoginNotifier(),
-    );
+final loginNotifierProvider = AsyncNotifierProvider<LoginNotifier, LoginResponseModel?>(() => LoginNotifier());

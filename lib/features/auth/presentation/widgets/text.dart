@@ -12,19 +12,11 @@ class RegisterText extends StatelessWidget {
         children: [
           TextSpan(
             text: "Нет аккаунта?",
-            style: TextStyle(
-              color: Color(0xFF3B4054),
-              fontSize: 14,
-              fontWeight: FontWeight.w400,
-            ),
+            style: TextStyle(color: Color(0xFF3B4054), fontSize: 14, fontWeight: FontWeight.w400),
           ),
           TextSpan(
             text: " Зарегистрируйся",
-            style: TextStyle(
-              color: Color(0xFF007FFF),
-              fontSize: 14,
-              fontWeight: FontWeight.w400,
-            ),
+            style: TextStyle(color: Color(0xFF007FFF), fontSize: 14, fontWeight: FontWeight.w400),
             recognizer: TapGestureRecognizer()
               ..onTap = () {
                 context.goNamed("signup");

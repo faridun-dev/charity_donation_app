@@ -18,9 +18,7 @@ final networkProvider = Provider<Dio>((ref) {
     dio.interceptors.add(interceptor);
   });
 
-  dio.interceptors.addAll([
-    HttpFormatter(loggingFilter: (request, response, error) => true),
-  ]);
+  dio.interceptors.addAll([HttpFormatter(loggingFilter: (request, response, error) => true)]);
 
   return dio;
 });

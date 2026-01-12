@@ -6,12 +6,8 @@ part 'login_response_model.g.dart';
 
 @freezed
 abstract class LoginResponseModel with _$LoginResponseModel {
-  const factory LoginResponseModel({
-    required bool success,
-    required String message,
-    required Data data,
-  }) = _LoginResponseModel;
+  const factory LoginResponseModel({required bool success, required String message, required Data data}) =
+      _LoginResponseModel;
 
-  factory LoginResponseModel.fromJson(Map<String, dynamic> json) =>
-      _$LoginResponseModelFromJson(json);
+  factory LoginResponseModel.fromJson(Map<String, dynamic> json) => _$LoginResponseModelFromJson(json);
 }

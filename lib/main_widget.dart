@@ -8,9 +8,6 @@ class MainWidget extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerConfigProvider);
-    return MaterialApp.router(
-      routerConfig: router,
-      debugShowCheckedModeBanner: true,
-    );
+    return MaterialApp.router(routerConfig: router, debugShowCheckedModeBanner: true);
   }
 }
