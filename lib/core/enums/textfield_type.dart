@@ -1,0 +1,1 @@
+enum TextfieldType { email, password }

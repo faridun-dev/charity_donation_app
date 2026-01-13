@@ -6,10 +6,7 @@ import 'package:sadaqa_app/core/network/network_service.dart';
 import 'package:sadaqa_app/features/auth/data/models/login_response_model.dart';
 
 abstract class AuthRemoteDataSource {
-  Future<Either<Failure, LoginResponseModel>> loginUser(
-    String email,
-    String password,
-  );
+  Future<Either<Failure, LoginResponseModel>> loginUser(String email, String password);
 }
 
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
@@ -18,10 +15,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   AuthRemoteDataSourceImpl(this._dio);
 
   @override
-  Future<Either<Failure, LoginResponseModel>> loginUser(
-    String email,
-    String password,
-  ) async {
+  Future<Either<Failure, LoginResponseModel>> loginUser(String email, String password) async {
     try {
       final data = {"email": email, "password": password};
       final response = await _dio.post(

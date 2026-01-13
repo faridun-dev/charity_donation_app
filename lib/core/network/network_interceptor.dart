@@ -14,7 +14,9 @@ final class NetworkServiceInterceptor extends Interceptor {
     final token = _appPrefs.getToken();
 
     options.headers["Content-Type"] = "application/json";
-    options.headers["Authorization"] = "Bearer $token";
+    if (token != null && token.isNotEmpty) {
+      options.headers["Authorization"] = "Bearer $token";
+    }
 
     _logger.requestLog(options);
     super.onRequest(options, handler);
@@ -31,21 +33,14 @@ final class NetworkServiceInterceptor extends Interceptor {
     final errorMessage = _logger.errorLog(err);
 
     handler.reject(
-      DioException(
-        requestOptions: err.requestOptions,
-        response: err.response,
-        type: err.type,
-        message: errorMessage,
-      ),
+      DioException(requestOptions: err.requestOptions, response: err.response, type: err.type, message: errorMessage),
     );
 
     super.onError(err, handler);
   }
 }
 
-final networkInterceptorProvider = FutureProvider<NetworkServiceInterceptor>((
-  ref,
-) async {
+final networkInterceptorProvider = FutureProvider<NetworkServiceInterceptor>((ref) async {
   final appPrefs = await ref.watch(appPrefsProvider.future);
   final dioLogger = ref.watch(dioLoggerProvider);
   return NetworkServiceInterceptor(appPrefs, dioLogger);
