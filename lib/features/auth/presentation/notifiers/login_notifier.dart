@@ -18,7 +18,7 @@ class LoginNotifier extends AsyncNotifier<LoginResponseModel?> {
 
     result.fold(
       (failure) => state = AsyncValue.error(failure, StackTrace.current),
-      (accessToken) => AsyncValue.data(accessToken),
+      (accessToken) => state = AsyncValue.data(accessToken),
     );
   }
 }

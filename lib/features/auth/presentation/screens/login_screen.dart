@@ -30,7 +30,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           final appPrefs = await ref.watch(appPrefsProvider.future);
           if (response != null) {
             appPrefs.setToken(response.data.accessToken);
-            if (context.mounted) context.replaceNamed("/");
+            if (context.mounted) context.replaceNamed("home");
           }
         },
         error: (error, _) {},
@@ -74,7 +74,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     buttonLabel: "Вход",
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
-                        ref.read(loginNotifierProvider.notifier).login(emailCtrl.text, emailCtrl.text);
+                        ref.read(loginNotifierProvider.notifier).login(emailCtrl.text, passwordCtrl.text);
                       }
                     },
                   ),

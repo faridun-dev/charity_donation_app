@@ -20,7 +20,7 @@ final routerConfigProvider = Provider<GoRouter>((ref) {
     debugLogDiagnostics: true,
     initialLocation: "/home",
     routes: [
-      GoRoute(name: "home", path: "/", builder: (context, state) => HomeScreen()),
+      GoRoute(name: "home", path: "/home", builder: (context, state) => HomeScreen()),
       GoRoute(
         name: "login",
         path: "/login",
