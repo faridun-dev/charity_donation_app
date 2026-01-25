@@ -52,7 +52,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       children: [
                         Row(
                           children: [
-                            Icon(Icons.favorite_rounded, color: Colors.white),
+                            Icon(Icons.favorite_rounded, color: Colors.white, size: 20),
                             SizedBox(width: 3),
                             Text("Monthly Subscription", style: TextStyle(fontSize: 14, color: Colors.white)),
                           ],
