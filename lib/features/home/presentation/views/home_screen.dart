@@ -1,17 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class HomeScreen extends ConsumerStatefulWidget {
+class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
   @override
-  ConsumerState<ConsumerStatefulWidget> createState() => _HomeScreenState();
-}
-
-class _HomeScreenState extends ConsumerState<HomeScreen> {
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
+      backgroundColor: Color(0xFFF5F5F5),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24),
@@ -20,7 +16,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Column(
+                  const Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
@@ -34,23 +30,23 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ],
                   ),
                   Container(
-                    padding: EdgeInsets.all(10),
-                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(100), color: Color(0xFF2563EB)),
-                    child: Text("JD", style: TextStyle(color: Colors.white, fontSize: 24)),
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(100), color: const Color(0xFF2563EB)),
+                    child: const Text("JD", style: TextStyle(color: Colors.white, fontSize: 24)),
                   ),
                 ],
               ),
-              SizedBox(height: 20),
+              const SizedBox(height: 20),
               Container(
-                padding: EdgeInsets.all(24),
-                decoration: BoxDecoration(color: Color(0xFF2563EB), borderRadius: BorderRadius.circular(16)),
+                padding: const EdgeInsets.all(24),
+                decoration: BoxDecoration(color: const Color(0xFF2563EB), borderRadius: BorderRadius.circular(16)),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Row(
+                        const Row(
                           children: [
                             Icon(Icons.favorite_rounded, color: Colors.white, size: 20),
                             SizedBox(width: 3),
@@ -58,14 +54,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           ],
                         ),
                         Container(
-                          padding: EdgeInsets.symmetric(horizontal: 12, vertical: 2),
-                          decoration: BoxDecoration(color: Color(0x33FFFFFF), borderRadius: BorderRadius.circular(10)),
-                          child: Text("Active", style: TextStyle(color: Colors.white)),
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
+                          decoration: BoxDecoration(
+                            color: const Color(0x33FFFFFF),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: const Text("Active", style: TextStyle(color: Colors.white)),
                         ),
                       ],
                     ),
-                    SizedBox(height: 10),
-                    Column(
+                    const SizedBox(height: 10),
+                    const Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
@@ -78,11 +77,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         ),
                       ],
                     ),
-                    SizedBox(height: 10),
+                    const SizedBox(height: 10),
                     Container(
-                      padding: EdgeInsets.all(16),
-                      decoration: BoxDecoration(color: Color(0x1AFFFFFF), borderRadius: BorderRadius.circular(12)),
-                      child: Row(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: const Color(0x1AFFFFFF),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: const Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text("Total donated this month", style: TextStyle(color: Colors.white)),

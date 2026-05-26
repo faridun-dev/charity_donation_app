@@ -13,58 +13,48 @@ class AuthTextfield extends StatefulWidget {
 }
 
 class _AuthTextfieldState extends State<AuthTextfield> {
-  bool _passwordVisibility = false;
+  bool _passwordVisible = false;
 
   @override
   Widget build(BuildContext context) {
-    Icon textFieldIcon = Icon(
+    final icon = Icon(
       widget.textfieldType == TextfieldType.email ? Icons.alternate_email_rounded : Icons.lock_outline_rounded,
     );
 
     return TextFormField(
-      validator: (value) {
-        if (value == null || value.isEmpty) {
-          return "Заполните поле";
-        }
-
-        return null;
-      },
+      validator: (value) => (value == null || value.isEmpty) ? "Заполните поле" : null,
       controller: widget.controller,
+      obscureText: widget.textfieldType == TextfieldType.password && !_passwordVisible,
+      keyboardType: widget.textfieldType == TextfieldType.email ? TextInputType.emailAddress : TextInputType.text,
       decoration: InputDecoration(
         hintText: widget.label,
-        hintStyle: TextStyle(color: Colors.black, fontWeight: FontWeight.w300, fontSize: 16),
-        prefixIcon: textFieldIcon,
+        hintStyle: const TextStyle(color: Colors.black, fontWeight: FontWeight.w300, fontSize: 16),
+        prefixIcon: icon,
         suffixIcon: widget.textfieldType == TextfieldType.password
             ? IconButton(
-                onPressed: () {
-                  setState(() {
-                    _passwordVisibility = !_passwordVisibility;
-                  });
-                },
-                icon: Icon(!_passwordVisibility ? Icons.visibility_outlined : Icons.visibility_off_outlined),
+                onPressed: () => setState(() => _passwordVisible = !_passwordVisible),
+                icon: Icon(_passwordVisible ? Icons.visibility_off_outlined : Icons.visibility_outlined),
               )
             : null,
         filled: true,
-        fillColor: Color(0xFFE5E4E2),
+        fillColor: const Color(0xFFE5E4E2),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(15.0),
-          borderSide: BorderSide(color: Colors.transparent),
+          borderSide: const BorderSide(color: Colors.transparent),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(15.0),
-          borderSide: BorderSide(color: Color(0xFF007FFF)),
+          borderSide: const BorderSide(color: Color(0xFF007FFF)),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(15.0),
-          borderSide: BorderSide(color: Color(0xFFED1B24)),
+          borderSide: const BorderSide(color: Color(0xFFED1B24)),
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(15.0),
-          borderSide: BorderSide(color: Color(0xFF007FFF)),
+          borderSide: const BorderSide(color: Color(0xFF007FFF)),
         ),
       ),
-      obscureText: widget.textfieldType == TextfieldType.password && !_passwordVisibility,
-      keyboardType: widget.textfieldType == TextfieldType.email ? TextInputType.emailAddress : TextInputType.text,
     );
   }
 }
