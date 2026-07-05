@@ -35,8 +35,6 @@ final class NetworkServiceInterceptor extends Interceptor {
     handler.reject(
       DioException(requestOptions: err.requestOptions, response: err.response, type: err.type, message: errorMessage),
     );
-
-    super.onError(err, handler);
   }
 }
 

@@ -4,21 +4,18 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sadaqa_app/core/network/network_interceptor.dart';
 
-final networkProvider = Provider<Dio>((ref) {
+final networkProvider = FutureProvider<Dio>((ref) async {
   final options = BaseOptions(
     baseUrl: dotenv.env['API_URL'] ?? "https://mock.com",
-    connectTimeout: Duration(seconds: 25),
-    receiveTimeout: Duration(seconds: 25),
-    sendTimeout: Duration(seconds: 25),
+    connectTimeout: const Duration(seconds: 25),
+    receiveTimeout: const Duration(seconds: 25),
+    sendTimeout: const Duration(seconds: 25),
   );
 
-  final Dio dio = Dio(options);
+  final dio = Dio(options);
+  final interceptor = await ref.watch(networkInterceptorProvider.future);
 
-  ref.watch(networkInterceptorProvider).whenData((interceptor) {
-    dio.interceptors.add(interceptor);
-  });
-
-  dio.interceptors.addAll([HttpFormatter(loggingFilter: (request, response, error) => true)]);
+  dio.interceptors.addAll([interceptor, HttpFormatter(loggingFilter: (request, response, error) => true)]);
 
   return dio;
 });
