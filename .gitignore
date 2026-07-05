@@ -5,6 +5,7 @@
 *.swp
 *.freezed.dart
 *.g.dart
+lib/l10n/generated/
 .DS_Store
 .atom/
 .build/
