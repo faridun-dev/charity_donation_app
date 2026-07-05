@@ -1,25 +1,52 @@
 import 'package:flutter/material.dart';
 
-class PrimaryButton extends StatelessWidget {
-  final void Function()? onPressed;
-  final String buttonLabel;
+enum AppButtonVariant { primary, secondary, text }
 
-  const PrimaryButton({super.key, required this.onPressed, required this.buttonLabel});
+class PrimaryButton extends StatelessWidget {
+  final VoidCallback? onPressed;
+  final String buttonLabel;
+  final bool isLoading;
+  final AppButtonVariant variant;
+  final IconData? icon;
+
+  const PrimaryButton({
+    super.key,
+    required this.onPressed,
+    required this.buttonLabel,
+    this.isLoading = false,
+    this.variant = AppButtonVariant.primary,
+    this.icon,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return ElevatedButton(
-      style: ElevatedButton.styleFrom(
-        elevation: 1.5,
-        backgroundColor: const Color(0xFF007FFF),
-        minimumSize: const Size(double.infinity, 50),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-      ),
-      onPressed: onPressed,
-      child: Text(
-        buttonLabel,
-        style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w500),
-      ),
-    );
+    final onPressedOrNull = isLoading ? null : onPressed;
+    final child = isLoading
+        ? SizedBox(
+            height: 20,
+            width: 20,
+            child: CircularProgressIndicator(strokeWidth: 2.5, color: _spinnerColor(context)),
+          )
+        : icon == null
+        ? Text(buttonLabel)
+        : Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [Icon(icon, size: 20), const SizedBox(width: 8), Text(buttonLabel)],
+          );
+
+    return switch (variant) {
+      AppButtonVariant.primary => FilledButton(onPressed: onPressedOrNull, child: child),
+      AppButtonVariant.secondary => OutlinedButton(onPressed: onPressedOrNull, child: child),
+      AppButtonVariant.text => TextButton(onPressed: onPressedOrNull, child: child),
+    };
+  }
+
+  Color _spinnerColor(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return switch (variant) {
+      AppButtonVariant.primary => colorScheme.onPrimary,
+      AppButtonVariant.secondary => colorScheme.primary,
+      AppButtonVariant.text => colorScheme.primary,
+    };
   }
 }
