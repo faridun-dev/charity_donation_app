@@ -1,104 +1,99 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:sadaqa_app/core/theme/app_spacing.dart';
+import 'package:sadaqa_app/features/auth/presentation/viewmodels/session_viewmodel.dart';
+import 'package:sadaqa_app/features/home/presentation/viewmodels/home_viewmodel.dart';
+import 'package:sadaqa_app/features/home/presentation/widgets/greeting_header.dart';
+import 'package:sadaqa_app/features/home/presentation/widgets/wallet_summary_card.dart';
+import 'package:sadaqa_app/features/subscriptions/presentation/viewmodels/subscriptions_viewmodel.dart';
+import 'package:sadaqa_app/features/subscriptions/presentation/widgets/subscription_status_card.dart';
+import 'package:sadaqa_app/features/wallet/presentation/viewmodels/wallet_viewmodel.dart';
+import 'package:sadaqa_app/features/wallet/presentation/widgets/deposit_sheet.dart';
+import 'package:sadaqa_app/l10n/generated/app_localizations.dart';
+import 'package:sadaqa_app/shared/widgets/app_snackbar.dart';
+import 'package:sadaqa_app/shared/widgets/section_header.dart';
+import 'package:sadaqa_app/shared/widgets/shimmer_box.dart';
 
-class HomeScreen extends ConsumerWidget {
+class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends ConsumerState<HomeScreen> {
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(() => ref.read(homeViewModelProvider.notifier).refreshAll());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final session = ref.watch(sessionViewModelProvider);
+    final walletState = ref.watch(walletViewModelProvider);
+    final subscriptionsState = ref.watch(subscriptionsViewModelProvider);
+
+    final isFirstLoad =
+        walletState.wallet == null && subscriptionsState.plans.isEmpty && (walletState.isLoading || session.isLoading);
+
     return Scaffold(
-      backgroundColor: Color(0xFFF5F5F5),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
+        child: RefreshIndicator(
+          onRefresh: () => ref.read(homeViewModelProvider.notifier).refreshAll(),
+          child: ListView(
+            padding: const EdgeInsets.all(AppSpacing.md),
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "Good morning",
-                        style: TextStyle(color: Color(0xFF1A202C), fontSize: 24, fontWeight: FontWeight.w600),
-                      ),
-                      Text(
-                        "Make a difference today",
-                        style: TextStyle(color: Color(0xFF757575), fontWeight: FontWeight.w600),
-                      ),
-                    ],
-                  ),
-                  Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(100), color: const Color(0xFF2563EB)),
-                    child: const Text("JD", style: TextStyle(color: Colors.white, fontSize: 24)),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 20),
-              Container(
-                padding: const EdgeInsets.all(24),
-                decoration: BoxDecoration(color: const Color(0xFF2563EB), borderRadius: BorderRadius.circular(16)),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+              GreetingHeader(userName: session.user?.name),
+              const SizedBox(height: AppSpacing.lg),
+              if (isFirstLoad) ...[
+                const ShimmerBox(height: 96, width: double.infinity),
+                const SizedBox(height: AppSpacing.md),
+                const ShimmerBox(height: 160, width: double.infinity),
+              ] else ...[
+                WalletSummaryCard(wallet: walletState.wallet, onTap: () => context.goNamed("wallet")),
+                const SizedBox(height: AppSpacing.md),
+                InkWell(
+                  onTap: () => context.goNamed("subscriptions"),
+                  borderRadius: BorderRadius.circular(28),
+                  child: SubscriptionStatusCard(subscription: subscriptionsState.activeSubscription),
+                ),
+                const SizedBox(height: AppSpacing.lg),
+                SectionHeader(title: l10n.quickActions),
+                const SizedBox(height: AppSpacing.sm),
+                Row(
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const Row(
-                          children: [
-                            Icon(Icons.favorite_rounded, color: Colors.white, size: 20),
-                            SizedBox(width: 3),
-                            Text("Monthly Subscription", style: TextStyle(fontSize: 14, color: Colors.white)),
-                          ],
-                        ),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
-                          decoration: BoxDecoration(
-                            color: const Color(0x33FFFFFF),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: const Text("Active", style: TextStyle(color: Colors.white)),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    const Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "\$1.00",
-                          style: TextStyle(color: Colors.white, fontSize: 36, fontWeight: FontWeight.w600),
-                        ),
-                        Text(
-                          "per month • Renews on Feb 18, 2026",
-                          style: TextStyle(fontSize: 14, color: Color(0xFFEBF8FF)),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: const Color(0x1AFFFFFF),
-                        borderRadius: BorderRadius.circular(12),
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: () => _openDeposit(context),
+                        icon: const Icon(Icons.add_rounded),
+                        label: Text(l10n.deposit),
                       ),
-                      child: const Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text("Total donated this month", style: TextStyle(color: Colors.white)),
-                          Text("\$1.00", style: TextStyle(color: Colors.white)),
-                        ],
+                    ),
+                    const SizedBox(width: AppSpacing.sm),
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: () => context.pushNamed("wallet-transactions"),
+                        icon: const Icon(Icons.receipt_long_outlined),
+                        label: Text(l10n.viewTransactions),
                       ),
                     ),
                   ],
                 ),
-              ),
+              ],
             ],
           ),
         ),
       ),
     );
+  }
+
+  Future<void> _openDeposit(BuildContext context) async {
+    final success = await showDepositSheet(context);
+    if (success == true && context.mounted) {
+      AppSnackbar.showSuccess(context, AppLocalizations.of(context).depositSuccess);
+    }
   }
 }
